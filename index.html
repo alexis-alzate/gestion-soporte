@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayTech | Acceso</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="access-page">
+  <main class="access-shell">
+    <section class="access-hero">
+      <p class="eyebrow">MESA DE SERVICIO</p>
+      <h1>PlayTech<span>|SOPORTE</span></h1>
+      <p>Gestion visual de tareas para el equipo de soporte.</p>
+      <div class="prototype-note">
+        Prototipo visual local. La validacion segura de contrasenas se conectara con Supabase.
+      </div>
+    </section>
+
+    <section class="access-grid">
+      <form class="access-card" action="admin.html">
+        <div class="access-icon">&#9881;</div>
+        <p class="eyebrow">ACCESO PRIVADO</p>
+        <h2>Administrador</h2>
+        <p>Crea agentes, asigna tareas y administra todo el tablero.</p>
+        <label for="adminPassword">Contrasena de administrador</label>
+        <input id="adminPassword" type="password" placeholder="Ingresa tu contrasena" required>
+        <button type="submit">Entrar al panel</button>
+      </form>
+
+      <form class="access-card access-card-viewer" action="tablero.html">
+        <div class="access-icon">&#128065;</div>
+        <p class="eyebrow">ACCESO DEL EQUIPO</p>
+        <h2>Vista de agentes</h2>
+        <p>Consulta la carga del equipo y las tareas asignadas sin modificar datos.</p>
+        <label for="teamPassword">Contrasena general</label>
+        <input id="teamPassword" type="password" placeholder="Ingresa la clave compartida" required>
+        <button type="submit">Ver tablero</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

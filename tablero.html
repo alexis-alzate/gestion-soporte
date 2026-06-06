@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayTech | Tablero del equipo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-mode="viewer">
+  <div class="app-container" id="appContainer">
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <h1>PlayTech<span>|SOPORTE</span></h1>
+          <p>Mesa de servicio &bull; Tablero compartido</p>
+        </div>
+        <div class="mensaje-box">
+          <h2>Mensaje del dia</h2>
+          <p id="mensajeDia"></p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="mode-badge mode-viewer">Solo lectura</div>
+        <a class="header-link" href="index.html">Salir</a>
+        <div class="date"><h2 id="fecha"></h2><h1 id="hora"></h1></div>
+      </div>
+    </header>
+
+    <main class="viewer-layout">
+      <section class="viewer-toolbar">
+        <div>
+          <p class="eyebrow">VISTA COMPARTIDA</p>
+          <h2>Tablero general del equipo</h2>
+          <p>Puedes consultar todas las tareas. La edicion esta reservada para administracion.</p>
+        </div>
+        <input type="text" id="buscarInput" placeholder="Buscar tarea, agente o tag...">
+      </section>
+      <section class="board" id="board"></section>
+    </main>
+  </div>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
