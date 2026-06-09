@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PlayTech | Tablero del equipo</title>
+  <title>PlayTech | Mi Tablero</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-mode="viewer">
@@ -12,32 +12,60 @@
       <div class="header-left">
         <div class="logo">
           <h1>PlayTech<span>|SOPORTE</span></h1>
-          <p>Mesa de servicio &bull; Tablero compartido</p>
+          <p>Mesa de servicio &bull; Mi tablero</p>
         </div>
         <div class="mensaje-box">
-          <h2>Mensaje del dia</h2>
+          <h2>Mensaje del día</h2>
           <p id="mensajeDia"></p>
         </div>
       </div>
       <div class="header-actions">
-        <div class="mode-badge mode-viewer">Solo lectura</div>
-        <a class="header-link" href="index.html">Salir</a>
+        <div class="mode-badge mode-viewer" id="nombreAgenteBadge">Solo lectura</div>
         <div class="date"><h2 id="fecha"></h2><h1 id="hora"></h1></div>
+        <a class="header-link" href="index.html" id="salirBtn">Salir</a>
       </div>
     </header>
 
-    <main class="viewer-layout">
+    <!-- TABS -->
+    <nav class="tabs-nav">
+      <button class="tab-btn tab-active" data-tab="tareas">Mis tareas</button>
+      <button class="tab-btn" data-tab="horario">Mi horario</button>
+    </nav>
+
+    <!-- TAB: TAREAS -->
+    <main id="tabTareas">
       <section class="viewer-toolbar">
         <div>
-          <p class="eyebrow">VISTA COMPARTIDA</p>
-          <h2>Tablero general del equipo</h2>
-          <p>Puedes consultar todas las tareas. La edicion esta reservada para administracion.</p>
+          <p class="eyebrow">VISTA PERSONAL</p>
+          <h2>Mis tareas asignadas</h2>
+          <p>Solo lectura. La edición está reservada para administración.</p>
         </div>
-        <input type="text" id="buscarInput" placeholder="Buscar tarea, agente o tag...">
+        <input type="text" id="buscarInput" placeholder="Buscar tarea o tag...">
       </section>
-      <section class="board" id="board"></section>
+      <section class="board solo-yo" id="board"></section>
+    </main>
+
+    <!-- TAB: HORARIO -->
+    <main id="tabHorario" style="display:none">
+      <section class="viewer-toolbar">
+        <div>
+          <p class="eyebrow">HORARIO SEMANAL</p>
+          <h2>Mi horario</h2>
+          <p>Turnos asignados por administración.</p>
+        </div>
+        <div>
+          <label style="color:#94a3b8;font-size:12px;display:block;margin-bottom:4px">Semana</label>
+          <input type="week" id="semanaViewer" style="max-width:200px;margin:0">
+        </div>
+      </section>
+      <section class="horario-viewer" id="horarioViewer">
+        <p style="color:#475569;text-align:center;margin-top:40px">Cargando horario...</p>
+      </section>
     </main>
   </div>
-  <script src="js/app.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/tablero.js" defer></script>
 </body>
 </html>

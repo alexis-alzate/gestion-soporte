@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PlayTech | Administracion</title>
+  <title>PlayTech | Administración</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-mode="admin">
@@ -12,26 +12,32 @@
       <div class="header-left">
         <div class="logo">
           <h1>PlayTech<span>|SOPORTE</span></h1>
-          <p>Mesa de servicio &bull; Gestion visual inteligente</p>
+          <p>Mesa de servicio &bull; Gestión visual inteligente</p>
         </div>
         <div class="mensaje-box">
-          <h2>Mensaje del dia</h2>
+          <h2>Mensaje del día</h2>
           <p id="mensajeDia"></p>
         </div>
       </div>
       <div class="header-actions">
         <div class="mode-badge mode-admin">Administrador</div>
-        <a class="header-link" href="tablero.html">Vista de agentes</a>
-        <a class="header-link" href="index.html">Salir</a>
         <div class="date"><h2 id="fecha"></h2><h1 id="hora"></h1></div>
+        <button type="button" id="cerrarSesionBtn" class="btn-secondary" style="width:auto;padding:8px 16px">Cerrar sesión</button>
       </div>
     </header>
 
-    <main class="main" id="mainContainer">
+    <!-- TABS -->
+    <nav class="tabs-nav">
+      <button class="tab-btn tab-active" data-tab="tareas">Tareas</button>
+      <button class="tab-btn" data-tab="horarios">Horarios</button>
+    </nav>
+
+    <!-- TAB: TAREAS -->
+    <main class="main" id="tabTareas">
       <aside class="panel" id="adminPanel">
         <div class="title">Control Central</div>
         <div class="section">
-          <h3>Filtrado rapido</h3>
+          <h3>Filtrado rápido</h3>
           <input type="text" id="buscarInput" placeholder="Buscar tarea, agente o tag...">
         </div>
         <div class="section">
@@ -43,12 +49,15 @@
         </div>
         <div class="section">
           <h3>Asignar nueva tarea</h3>
-          <input type="text" id="tareaInput" placeholder="Descripcion de la tarea">
+          <input type="text" id="tareaInput" placeholder="Descripción de la tarea">
           <input type="text" id="clienteInput" placeholder="Tags / Productos (ej: SQL, Redes)">
+          <select id="agenteSelectInput">
+            <option value="">Sin asignar</option>
+          </select>
           <select id="prioridadInput">
             <option value="normal">Prioridad normal</option>
             <option value="alta">Prioridad alta</option>
-            <option value="critica">Prioridad critica</option>
+            <option value="critica">Prioridad crítica</option>
           </select>
           <input type="date" id="fechaLimiteInput">
           <button type="button" id="agregarTareaBtn">+ Crear tarea</button>
@@ -56,13 +65,45 @@
         <div class="section panel-actions">
           <button type="button" id="exportarBtn">Exportar tablero (imagen)</button>
           <button type="button" class="btn-secondary" id="limpiarTareasBtn">Limpiar solo tareas</button>
-          <button type="button" class="btn-danger" id="limpiarTodoBtn">Formatear todo</button>
         </div>
       </aside>
       <section class="board" id="board"></section>
     </main>
+
+    <!-- TAB: HORARIOS -->
+    <main class="main" id="tabHorarios" style="display:none">
+      <aside class="panel">
+        <div class="title">Gestión de Horarios</div>
+        <div class="section">
+          <h3>Agente</h3>
+          <select id="horarioAgenteSelect">
+            <option value="">Selecciona un agente...</option>
+          </select>
+        </div>
+        <div class="section">
+          <h3>Semana</h3>
+          <input type="week" id="semanaInput">
+        </div>
+        <div class="section">
+          <h3>Días de la semana</h3>
+          <div id="diasHorario"></div>
+        </div>
+        <div class="section panel-actions">
+          <button type="button" id="guardarHorarioBtn">Guardar horario</button>
+          <button type="button" class="btn-secondary" id="enviarHorarioEmailBtn">Guardar y enviar por email</button>
+        </div>
+      </aside>
+      <section class="horario-panel">
+        <div class="horario-resumen" id="horarioResumen">
+          <p style="color:#475569;text-align:center;margin-top:60px">Selecciona un agente y una semana para ver o editar su horario.</p>
+        </div>
+      </section>
+    </main>
   </div>
-  <script src="js/app.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js" defer></script>
 </body>
 </html>

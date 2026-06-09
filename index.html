@@ -11,33 +11,40 @@
     <section class="access-hero">
       <p class="eyebrow">MESA DE SERVICIO</p>
       <h1>PlayTech<span>|SOPORTE</span></h1>
-      <p>Gestion visual de tareas para el equipo de soporte.</p>
-      <div class="prototype-note">
-        Prototipo visual local. La validacion segura de contrasenas se conectara con Supabase.
-      </div>
+      <p>Gestión visual de tareas para el equipo de soporte.</p>
     </section>
 
     <section class="access-grid">
-      <form class="access-card" action="admin.html">
+      <!-- ADMIN -->
+      <form class="access-card" id="formAdmin" novalidate>
         <div class="access-icon">&#9881;</div>
         <p class="eyebrow">ACCESO PRIVADO</p>
         <h2>Administrador</h2>
-        <p>Crea agentes, asigna tareas y administra todo el tablero.</p>
-        <label for="adminPassword">Contrasena de administrador</label>
-        <input id="adminPassword" type="password" placeholder="Ingresa tu contrasena" required>
-        <button type="submit">Entrar al panel</button>
+        <p>Crea agentes, asigna tareas y administra horarios.</p>
+        <label for="adminEmail">Correo del administrador</label>
+        <input id="adminEmail" type="email" placeholder="admin@playtech.com" required autocomplete="username">
+        <label for="adminPassword">Contraseña</label>
+        <input id="adminPassword" type="password" placeholder="Ingresa tu contraseña" required autocomplete="current-password">
+        <div class="access-error" id="adminError"></div>
+        <button type="submit" id="adminBtn">Entrar al panel</button>
       </form>
 
-      <form class="access-card access-card-viewer" action="tablero.html">
+      <!-- AGENTE -->
+      <form class="access-card access-card-viewer" id="formAgente" novalidate>
         <div class="access-icon">&#128065;</div>
         <p class="eyebrow">ACCESO DEL EQUIPO</p>
         <h2>Vista de agentes</h2>
-        <p>Consulta la carga del equipo y las tareas asignadas sin modificar datos.</p>
-        <label for="teamPassword">Contrasena general</label>
-        <input id="teamPassword" type="password" placeholder="Ingresa la clave compartida" required>
-        <button type="submit">Ver tablero</button>
+        <p>Consulta tus tareas y horario con tu código personal.</p>
+        <label for="codigoAgente">Tu código de acceso (6 dígitos)</label>
+        <input id="codigoAgente" type="text" placeholder="Ej: AB12CD" maxlength="6" required autocomplete="off" style="text-transform:uppercase;letter-spacing:4px;font-size:18px;text-align:center">
+        <div class="access-error" id="agenteError"></div>
+        <button type="submit" id="agenteBtn">Ver mi tablero</button>
       </form>
     </section>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
 </body>
 </html>
